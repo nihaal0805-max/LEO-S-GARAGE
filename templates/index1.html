@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AI Bike Finder</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#080808;
+    color:white;
+}
+
+
+.container{
+
+    width:450px;
+    margin:50px auto;
+    background:#151515;
+    padding:35px;
+    border-radius:20px;
+    border:2px solid #ff3c00;
+    box-shadow:0 0 25px #ff3c00;
+
+}
+
+
+h1{
+
+    text-align:center;
+    color:#ff3c00;
+    font-size:35px;
+
+}
+
+
+.subtitle{
+
+    text-align:center;
+    color:#aaa;
+
+}
+
+
+label{
+
+    display:block;
+    margin-top:20px;
+    color:#ff7b00;
+
+}
+
+
+input,select{
+
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    border-radius:10px;
+    border:none;
+    background:#222;
+    color:white;
+    font-size:16px;
+
+}
+
+
+button{
+
+    margin-top:30px;
+    width:100%;
+    padding:15px;
+
+    background:#ff3c00;
+    color:white;
+
+    border:none;
+    border-radius:10px;
+
+    font-size:18px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+
+button:hover{
+
+    background:#ff7b00;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>🏍️ AI BIKE FINDER</h1>
+
+<p class="subtitle">
+Find your perfect machine
+</p>
+
+
+<form action="/recommend" method="POST">
+
+
+<label>Budget</label>
+
+<input 
+type="number"
+name="budget"
+placeholder="Example: 200000"
+required>
+
+
+<label>Bike Type</label>
+
+<select name="bike_type">
+
+<option value="sports">Sports</option>
+<option value="cruiser">Cruiser</option>
+<option value="commuter">Commuter</option>
+<option value="adventure">Adventure</option>
+
+</select>
+
+
+<label>Experience</label>
+
+<select name="experience">
+
+<option value="beginner">Beginner</option>
+<option value="intermediate">Intermediate</option>
+<option value="advanced">Advanced</option>
+
+</select>
+
+
+<label>Usage</label>
+
+<select name="usage">
+
+<option value="daily">Daily Ride</option>
+<option value="city">City Ride</option>
+<option value="touring">Touring</option>
+
+</select>
+
+
+<button>
+FIND MY BIKE 🔥
+</button>
+
+
+</form>
+
+
+</div>
+
+
+</body>
+
+</html>

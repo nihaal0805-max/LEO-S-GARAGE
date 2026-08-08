@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Bike Recommendations</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#05070d,#101826);color:#fff}
+.header{text-align:center;padding:30px}
+.header h1{font-size:42px;color:#ff7a18;text-shadow:0 0 15px #ff7a18}
+.container{max-width:1200px;margin:auto;padding:20px}
+.card{background:rgba(255,255,255,.07);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:25px;margin:25px 0;box-shadow:0 0 25px rgba(255,122,24,.15);transition:.3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 0 35px rgba(0,200,255,.35)}
+.badge{display:inline-block;padding:8px 14px;border-radius:30px;font-weight:bold}
+.gold{background:linear-gradient(90deg,#ffd700,#ffb300);color:#000}
+.silver{background:linear-gradient(90deg,#ddd,#aaa);color:#000}
+.bronze{background:linear-gradient(90deg,#d68b49,#8b5a2b)}
+.name{font-size:30px;color:#ff9b3d;margin:12px 0}
+.progress{background:#222;border-radius:30px;overflow:hidden;height:16px;margin:10px 0}
+.fill{height:100%;background:linear-gradient(90deg,#00d4ff,#00ff99)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:20px 0}
+.info{background:#141c28;padding:15px;border-radius:15px}
+.analysis{background:#0d1825;border-left:5px solid #00e0ff;padding:18px;border-radius:10px;margin-top:20px}
+.analysis ul{margin:10px 0 0 18px}
+button{padding:14px 28px;border:none;border-radius:30px;background:#ff7a18;color:#fff;font-size:18px;cursor:pointer}
+button:hover{background:#ff933f}
+.footer{text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>🏍️ LEO'S GARAGE</h1>
+<p><strong>Ride Your Dream</strong><br>Machine Learning Powered Recommendations</p>
+</div>
+<div class="container">
+{% for bike in bikes %}
+<div class="card">
+{% if loop.index==1 %}
+<span class="badge gold">🥇 BEST MATCH</span>
+{% elif loop.index==2 %}
+<span class="badge silver">🥈 SECOND BEST</span>
+{% else %}
+<span class="badge bronze">🥉 THIRD BEST</span>
+{% endif %}
+<div class="name">🏍️ {{ bike.name }}</div>
+<h3>⭐ {{ bike.match }}% AI Match</h3>
+<div class="progress"><div class="fill" style="width:{{ bike.match }}%"></div></div>
+<div class="grid">
+<div class="info"><b>💰 Price</b><br>₹{{ bike.price }}</div>
+<div class="info"><b>⚡ Engine</b><br>{{ bike.engine }}</div>
+<div class="info"><b>⛽ Mileage</b><br>{{ bike.mileage }} km/l</div>
+<div class="info"><b>🏍️ Type</b><br>{{ bike.type|title }}</div>
+</div>
+<div class="analysis">
+<h3>🤖 AI Analysis</h3>
+<ul>
+<li>✔ Fits your selected budget.</li>
+<li>✔ Matches your preferred bike category.</li>
+<li>✔ Suitable for your riding experience.</li>
+<li>✔ Recommended for your selected usage.</li>
+</ul>
+<p><b>💡 Why AI selected this bike:</b><br>{{ bike.reason }}</p>
+</div>
+</div>
+{% endfor %}
+<div class="footer">
+<a href="/"><button>🔍 Search Again</button></a>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Bike Recommendation</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏍️ Bike Recommendation</h1>
+
+<form action="/result" method="POST"></form>
+
+<form action="/result" method="POST">
+
+<label>Budget (₹)</label>
+<input type="number" name="budget" required>
+
+<label>Height (cm)</label>
+<input type="number" name="height" required>
+
+<label>Purpose</label>
+
+<select name="purpose">
+
+<option>City</option>
+<option>Sports</option>
+<option>Touring</option>
+<option>Off Road</option>
+
+</select>
+
+<label>Preferred Brand</label>
+
+<select name="brand">
+
+<option>No Preference</option>
+<option>Honda</option>
+<option>Yamaha</option>
+<option>KTM</option>
+<option>Royal Enfield</option>
+
+</select>
+
+<button type="submit">
+
+Get AI Recommendation
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

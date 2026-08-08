@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Your Bike</title>
+
+
+<style>
+
+
+body{
+
+background:#080808;
+color:white;
+font-family:Arial;
+padding:30px;
+
+}
+
+
+h1{
+
+text-align:center;
+color:#ff3c00;
+
+}
+
+
+.container{
+
+max-width:900px;
+margin:auto;
+
+}
+
+
+.card{
+
+background:#151515;
+
+border-radius:20px;
+
+padding:25px;
+
+margin:25px 0;
+
+border-left:6px solid #ff3c00;
+
+box-shadow:0 0 20px #222;
+
+}
+
+
+.name{
+
+font-size:28px;
+color:#ff7b00;
+font-weight:bold;
+
+}
+
+
+.match{
+
+font-size:20px;
+color:#00ff88;
+
+}
+
+
+.info{
+
+line-height:1.8;
+font-size:17px;
+
+}
+
+
+.back{
+
+text-align:center;
+
+}
+
+
+button{
+
+padding:14px 30px;
+
+background:#ff3c00;
+
+color:white;
+
+border:none;
+
+border-radius:10px;
+
+font-size:18px;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<h1>🏆 YOUR TOP BIKE PICKS</h1>
+
+
+<div class="container">
+
+
+{% for bike in bikes %}
+
+
+<div class="card">
+
+
+<div class="name">
+🏍️ {{bike.name}}
+</div>
+
+
+<div class="match">
+
+⭐ Match Score: {{bike.match}}%
+
+</div>
+
+
+<div class="info">
+
+<br>
+
+💰 Price: ₹{{bike.price}}
+
+<br>
+
+⚡ Engine: {{bike.engine}}
+
+<br>
+
+⛽ Mileage: {{bike.mileage}} km/l
+
+<br><br>
+
+
+🔥 Why this bike:
+
+<br>
+
+{{bike.reason}}
+
+
+</div>
+
+
+</div>
+
+
+{% endfor %}
+
+
+
+<div class="back">
+
+<a href="/">
+
+<button>
+Search Again
+</button>
+
+</a>
+
+</div>
+
+
+</div>
+
+
+</body>
+
+
+</html>

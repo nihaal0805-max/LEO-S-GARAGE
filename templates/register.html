@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Register | Leo's Garage</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(135deg,#05070d,#111827);
+
+overflow:hidden;
+
+}
+
+body::before{
+
+content:"";
+
+position:absolute;
+
+width:600px;
+height:600px;
+
+background:#ff6600;
+
+filter:blur(180px);
+
+opacity:.15;
+
+top:-150px;
+left:-150px;
+
+}
+
+body::after{
+
+content:"";
+
+position:absolute;
+
+width:500px;
+height:500px;
+
+background:#00c8ff;
+
+filter:blur(180px);
+
+opacity:.10;
+
+bottom:-150px;
+right:-150px;
+
+}
+
+.container{
+
+position:relative;
+
+width:430px;
+
+padding:40px;
+
+border-radius:25px;
+
+background:rgba(255,255,255,.06);
+
+backdrop-filter:blur(15px);
+
+border:1px solid rgba(255,255,255,.1);
+
+box-shadow:0 0 35px rgba(255,102,0,.2);
+
+z-index:1;
+
+}
+
+h1{
+
+text-align:center;
+
+color:#ff7a18;
+
+font-size:40px;
+
+margin-bottom:8px;
+
+}
+
+.tagline{
+
+text-align:center;
+
+color:white;
+
+font-style:italic;
+
+margin-bottom:30px;
+
+}
+
+label{
+display:block;
+margin-top:15px;
+margin-bottom:8px;
+color:white;
+font-size:15px;
+font-weight:600;
+}
+
+input{
+
+width:100%;
+
+padding:14px;
+
+border:none;
+
+outline:none;
+
+border-radius:12px;
+
+background:#17212f;
+
+color:white;
+
+font-size:16px;
+
+}
+
+button{
+
+margin-top:30px;
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:12px;
+
+background:linear-gradient(90deg,#ff7a18,#ff3d00);
+
+color:white;
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 0 20px #ff6600;
+
+}
+
+.login{
+
+text-align:center;
+
+margin-top:20px;
+
+}
+
+.login a{
+
+color:#00c8ff;
+
+text-decoration:none;
+
+font-weight:bold;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏍️ LEO'S GARAGE</h1>
+
+<p class="tagline">Ride Your Dream</p>
+{% if error %}
+<div style="
+background:#ff3b30;
+color:white;
+padding:12px;
+margin-bottom:20px;
+border-radius:10px;
+text-align:center;
+font-weight:bold;
+">
+{{ error }}
+</div>
+{% endif %}
+
+<form action="/register" method="POST">
+
+<label>Full Name</label>
+
+<input type="text" name="fullname" required>
+
+<label>Email</label>
+
+<input type="email" name="email" required>
+
+<label>Password</label>
+
+<input type="password" name="password" required>
+
+<label>Confirm Password</label>
+
+<input type="password" name="confirm_password" required>
+
+<button type="submit">
+
+Create Account
+
+</button>
+
+</form>
+
+<div class="login">
+
+Already have an account?
+
+<a href="/login">
+
+Login
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

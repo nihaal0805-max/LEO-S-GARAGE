@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Leo AI | Loading</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(135deg,#05070d,#111827);
+
+overflow:hidden;
+
+color:white;
+
+}
+
+body::before{
+
+content:"";
+
+position:absolute;
+
+width:600px;
+height:600px;
+
+background:#ff6600;
+
+filter:blur(180px);
+
+opacity:.15;
+
+top:-150px;
+left:-150px;
+
+}
+
+body::after{
+
+content:"";
+
+position:absolute;
+
+width:500px;
+height:500px;
+
+background:#00c8ff;
+
+filter:blur(180px);
+
+opacity:.10;
+
+bottom:-150px;
+right:-150px;
+
+}
+
+.container{
+
+position:relative;
+
+width:650px;
+
+padding:50px;
+
+border-radius:25px;
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(20px);
+
+border:1px solid rgba(255,255,255,.1);
+
+text-align:center;
+
+box-shadow:0 0 40px rgba(255,102,0,.2);
+
+z-index:1;
+
+}
+
+h1{
+
+font-size:48px;
+
+color:#ff7a18;
+
+margin-bottom:10px;
+
+}
+
+.tag{
+
+color:#cccccc;
+
+font-style:italic;
+
+margin-bottom:40px;
+
+font-size:20px;
+
+}
+
+.bike{
+
+font-size:70px;
+
+animation:moveBike 1s infinite alternate;
+
+}
+
+@keyframes moveBike{
+
+from{
+
+transform:translateX(-12px);
+
+}
+
+to{
+
+transform:translateX(12px);
+
+}
+
+}
+
+.loading-text{
+
+margin-top:25px;
+
+font-size:24px;
+
+color:#00d9ff;
+
+}
+
+.bar{
+
+margin:35px auto;
+
+width:100%;
+
+height:16px;
+
+background:#222;
+
+border-radius:20px;
+
+overflow:hidden;
+
+}
+
+.progress{
+
+height:100%;
+
+width:0;
+
+background:linear-gradient(90deg,#ff7a18,#00d9ff);
+
+animation:load 3s linear forwards;
+
+}
+
+@keyframes load{
+
+0%{width:0%;}
+
+100%{width:100%;}
+
+}
+
+.steps{
+
+margin-top:35px;
+
+text-align:left;
+
+font-size:18px;
+
+line-height:2;
+
+color:#dddddd;
+
+}
+
+.footer{
+
+margin-top:35px;
+
+color:#888;
+
+font-size:16px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏍️ LEO'S GARAGE</h1>
+
+<p class="tag">Ride Your Dream</p>
+
+<div class="bike">🏍️</div>
+
+<div class="loading-text">
+
+Leo AI is analysing your preferences...
+
+</div>
+
+<div class="bar">
+
+<div class="progress"></div>
+
+</div>
+
+<div class="steps">
+
+✅ Checking Budget...<br>
+
+✅ Matching Bike Category...<br>
+
+✅ Analysing Riding Experience...<br>
+
+✅ Finding Best Performance...<br>
+
+✅ Calculating AI Match Score...
+
+</div>
+
+<div class="footer">
+
+Powered by Leo AI Engine
+
+</div>
+
+</div>
+
+<script>
+
+setTimeout(function(){
+
+window.location.href="/recommend_result";
+
+},3000);
+
+</script>
+
+</body>
+
+</html>
